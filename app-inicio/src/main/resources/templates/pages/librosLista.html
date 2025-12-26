@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Libros</title>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+</head>
+<body>
+
+<!-- Navbar -->
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="max-w-7xl mx-auto p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-heading">Lista de Libros Registrados</h1>
+        <a th:href="@{/libros/formLibro}" class="text-black bg-brand box-border border hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+            Agregar Nuevo Libro
+        </a>
+    </div>
+
+    <!-- Formulario -->
+    <form th:action="@{libros}" method="get" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="buscarLibro" class="form-control" placeholder="Buscar libros" th:value="${buscarLibro}">
+            <button class="btn btn-primary" type="submit">Buscar</button>
+        </div>
+    </form>
+
+    <!-- Tabla de libros -->
+    <div class="relative overflow-x-auto bg-neutral-primary shadow-xs rounded-base border border-default">
+        <table class="w-full text-sm text-left rtl:text-right text-body">
+            <thead class="text-sm text-body border-b border-default">
+            <tr>
+              <th scope="col" class="px-6 py-3 font-medium">
+                    Titulo
+                </th>
+                <th scope="col" class="px-6 py-3 bg-neutral-secondary-soft font-medium">
+                    ISBN
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    Descripcion
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    Stock
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    Acciones
+                </th>
+
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="libro: ${libros}" class="border-b border-default">
+
+                <td th:text="*{libro.titulo}"  class="px-6 py-4">
+
+                </td>
+                <td th:text="*{libro.ISBN}"  class="px-6 py-4 bg-neutral-secondary-soft">
+
+                </td>
+                <td th:text="*{libro.descripcion}"  class="px-6 py-4">
+
+                </td>
+                <td th:text="*{libro.stock}"  class="px-6 py-4">
+
+                </td>
+                <td class="px-6 py-4 flex items-center justify-start space-x-3">
+                    <a th:href="@{/libros/editarLibro/} + ${libro.id}"
+                       class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-yellow-400 rounded-lg hover:bg-yellow-500 focus:ring-4 focus:outline-none focus:ring-yellow-300 transition duration-200">
+                        <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z"></path>
+                            <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd"></path>
+                        </svg>
+                        Actualizar
+                    </a>
+
+                    <form th:action="@{/libros/eliminarLibro/} + ${libro.id}" method="post" class="inline">
+                        <input type="hidden" name="_method" value="delete">
+                        <button type="submit"
+                                class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-600 rounded-lg hover:bg-red-700 focus:ring-4 focus:outline-none focus:ring-red-300 transition duration-200"
+                                onclick="return confirm('¿Estás seguro de que deseas eliminar este libro?')">
+                            <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                            </svg>
+                            Eliminar
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 border-t border-gray-200 mt-10 p-8">
+        <div class="max-w-screen-xl mx-auto text-center md:flex md:justify-between">
+            <span class="text-sm text-gray-500">© 2023 E-Libro. Todos los derechos reservados.</span>
+            <ul class="flex flex-wrap justify-center mt-4 md:mt-0 space-x-6 text-sm font-medium text-gray-500">
+                <li><a href="#" class="hover:text-blue-700">Privacidad</a></li>
+                <li><a href="#" class="hover:text-blue-700">Contacto</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+</body>
+</html>

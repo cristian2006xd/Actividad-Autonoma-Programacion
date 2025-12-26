@@ -1,0 +1,14 @@
+/* Añade esta regla CSS */
+.carousel-spacing {
+    /* Ajusta este valor (e.g., 5rem) para que sea igual o mayor que la altura de tu nav bar */
+    margin-top: 5rem;
+}
+
+/* Opcional: Si quieres añadir padding a los lados del carrusel (como el resto de tu contenido) */
+.carousel-container {
+    padding-left: 1rem; /* p-4 de Flowbite/Tailwind */
+    padding-right: 1rem; /* p-4 de Flowbite/Tailwind */
+    max-width: 1280px; /* max-w-screen-xl */
+    margin-left: auto;
+    margin-right: auto;
+}
